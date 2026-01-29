@@ -366,8 +366,7 @@ def generate_html(data):
 
     <main class="main-content">
         <header>
-            <h1>Dashboard Overview</h1>
-            <p class="subtitle">Monitoring progress pencacahan dan kualitas data SUSENAS 2026</p>
+            <h1>Dashboard DSRT Sampel Sementara</h1>
         </header>
 
         <div class="stats-grid">
