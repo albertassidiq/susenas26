@@ -574,6 +574,9 @@ def generate_html(data):
     print(f"Successfully generated dashboard at: {OUTPUT_FILE}")
 
 if __name__ == "__main__":
+    # Update output to index.html for GitHub Pages compatibility
+    OUTPUT_FILE = os.path.join(LOG_DIR, 'index.html')
+    
     staff_map = load_staff_data(ALOKASI_FILE)
     logs_data = parse_logs(LOG_DIR, staff_map)
     generate_html(logs_data)
