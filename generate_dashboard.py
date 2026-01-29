@@ -362,25 +362,25 @@ def generate_html(data):
             color: var(--text-secondary);
         }}
         /* Footer */
-        footer {
+        footer {{
             margin-top: 4rem;
             text-align: center;
             padding: 2rem;
             border-top: 1px solid var(--border);
             color: var(--text-tertiary);
             font-size: 0.875rem;
-        }
+        }}
 
-        footer a {
+        footer a {{
             color: var(--text-secondary);
             text-decoration: none;
             font-weight: 600;
             transition: color 0.2s;
-        }
+        }}
 
-        footer a:hover {
+        footer a:hover {{
             color: var(--accent);
-        }
+        }}
     </style>
 </head>
 <body>
