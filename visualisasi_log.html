@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUSENAS 2026 Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #101828;
+            --secondary: #344054;
+            --accent: #7F56D9; /* Modern Purple used in SaaS */
+            --bg-main: #F9FAFB;
+            --surface: #FFFFFF;
+            --border: #EAECF0;
+            --text-main: #101828;
+            --text-secondary: #475467;
+            --text-tertiary: #667085;
+            --shadow-sm: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(16, 24, 40, 0.1), 0 2px 4px -1px rgba(16, 24, 40, 0.06);
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+        
+        header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+        
+        p.subtitle {
+            color: var(--text-tertiary);
+            font-size: 1rem;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 600;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--surface);
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        input, select {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            color: var(--text-secondary);
+            background: #fff;
+            outline: none;
+            font-size: 0.875rem;
+            min-width: 150px;
+        }
+        
+        input:focus, select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(127, 86, 217, 0.1); /* Accent shadow */
+        }
+
+        input[type="text"] {
+            min-width: 250px;
+            padding-left: 2.5rem; /* Space for icon */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24' stroke='%23667085'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 10px center;
+        }
+
+        /* Table Section */
+        .table-wrapper {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        
+        .table-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-header h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #F9FAFB;
+            text-align: left;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+        }
+        
+        td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            vertical-align: middle;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .name-cell {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #F2F4F7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--text-main);
+        }
+        
+        .user-sub {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.625rem;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-purple { background: #F9F5FF; color: #6941C6; }
+        .badge-blue { background: #EFF8FF; color: #175CD3; }
+        .badge-green { background: #ECFDF3; color: #027A48; }
+        .badge-orange { background: #FFFAEB; color: #B54708; }
+        
+        /* Pagination */
+        .pagination {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn-page {
+            padding: 0.5rem 0.875rem;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        
+        .btn-page:hover:not(:disabled) {
+            background: #F9FAFB;
+            color: var(--text-main);
+        }
+        
+        .btn-page:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="main-content">
+        <header>
+            <h1>Dashboard Overview</h1>
+            <p class="subtitle">Monitoring progress pencacahan dan kualitas data SUSENAS 2026</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Responden</div>
+                <div class="stat-value" id="totalCount">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Cakupan NKS</div>
+                <div class="stat-value">6</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Petugas Lapangan</div>
+                <div class="stat-value">11</div>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <input type="text" id="searchInput" placeholder="Search respondents...">
+            <select id="nksFilter">
+                <option value="">All NKS</option>
+                <option value="50193">50193</option><option value="50200">50200</option><option value="50280">50280</option><option value="50328">50328</option><option value="50421">50421</option><option value="50432">50432</option>
+            </select>
+            <select id="pplFilter">
+                <option value="">All PPL</option>
+                <option value="Amelia Veronica">Amelia Veronica</option><option value="Diana">Diana</option><option value="Dwi Laksana Lailan Eka Susanti">Dwi Laksana Lailan Eka Susanti</option><option value="Mistini">Mistini</option><option value="Rr. Natasya Eka Pratiwi">Rr. Natasya Eka Pratiwi</option><option value="Yuliati">Yuliati</option>
+            </select>
+            <select id="pmlFilter">
+                <option value="">All PML</option>
+                <option value="Asa Alfian Nahandi">Asa Alfian Nahandi</option><option value="Christian Putra Ginting">Christian Putra Ginting</option><option value="Fitri Yadi">Fitri Yadi</option><option value="Gabriel">Gabriel</option><option value="Mewa Azmininovia">Mewa Azmininovia</option>
+            </select>
+            <select id="eduFilter">
+                <option value="">All Education</option>
+                <option value="1">&lt; SMP</option>
+                <option value="2">SMP</option>
+                <option value="3">SMA</option>
+                <option value="4">&gt; SMA</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <div class="table-header">
+                <h3>Respondent Data</h3>
+                <button class="btn-page" onclick="exportData()" title="Not implemented">Export CSV</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 300px;">Respondent Name</th>
+                        <th>Location (NKS)</th>
+                        <th>Address</th>
+                        <th>Officer (PPL/PML)</th>
+                        <th>Education</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data here -->
+                </tbody>
+            </table>
+            
+            <div class="pagination">
+                <button class="btn-page" id="prevBtn" onclick="changePage(-1)">Previous</button>
+                <span class="page-text" id="pageInfo">Page 1 of 10</span>
+                <button class="btn-page" id="nextBtn" onclick="changePage(1)">Next</button>
+            </div>
+        </div>
+    </main>
+
+<script>
+    const rawData = [{"nks": "50193", "sumber": "50193 _Susenas 2026.log", "nama": "ALIMIN", "ruta": "1", "sls": "RT 001 RW 001", "kk": "1", "bangunan": "1", "alamat": "KP.MEKAR JAYA", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Dwi Laksana Lailan Eka Susanti", "pml": "Asa Alfian Nahandi"}, {"nks": "50193", "sumber": "50193 _Susenas 2026.log", "nama": "MUHAMMAD FAUZAN RAJABI", "ruta": "14", "sls": "RT 001 RW 001", "kk": "14", "bangunan": "16", "alamat": "JL.NURI KP.MEKAR JAYA NO 32A", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Dwi Laksana Lailan Eka Susanti", "pml": "Asa Alfian Nahandi"}, {"nks": "50193", "sumber": "50193 _Susenas 2026.log", "nama": "UNTUNG JUNAIDI", "ruta": "17", "sls": "RT 001 RW 001", "kk": "18", "bangunan": "19", "alamat": "KP. MEKAR JAYA", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Dwi Laksana Lailan Eka Susanti", "pml": "Asa Alfian Nahandi"}, {"nks": "50193", "sumber": "50193 _Susenas 2026.log", "nama": "AHMAD MUZANI", "ruta": "18", "sls": "RT 001 RW 001", "kk": "19", "bangunan": "21", "alamat": "JLNURI KP MEKARJAYA GG NURI 8 NO 60A", "pendidikan_code": "2", "pendidikan": "SMP", "ppl": "Dwi Laksana Lailan Eka Susanti", "pml": "Asa Alfian Nahandi"}, {"nks": "50193", "sumber": "50193 _Susenas 2026.log", "nama": "BUDI SANTOSO", "ruta": "26", "sls": "RT 001 RW 001", "kk": "41", "bangunan": "47", "alamat": "JL NURI GG MERPATI 1 SBLH ANDI MULYA", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Dwi Laksana Lailan Eka Susanti", "pml": "Asa Alfian Nahandi"}, {"nks": "50193", "sumber": "50193 _Susenas 2026.log", "nama": "ABU YAZID", "ruta": "32", "sls": "RT 001 RW 001", "kk": "49", "bangunan": "56", "alamat": "JL. NURI KP. MEKAR JAYA NURI 4 NO 22", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Dwi Laksana Lailan Eka Susanti", "pml": "Asa Alfian Nahandi"}, {"nks": "50193", "sumber": "50193 _Susenas 2026.log", "nama": "FADLAN", "ruta": "40", "sls": "RT 001 RW 001", "kk": "76", "bangunan": "88", "alamat": "JLN NURI KP MEKARJAYA", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Dwi Laksana Lailan Eka Susanti", "pml": "Asa Alfian Nahandi"}, {"nks": "50193", "sumber": "50193 _Susenas 2026.log", "nama": "SERI LINA", "ruta": "49", "sls": "RT 001 RW 001", "kk": "135", "bangunan": "97", "alamat": "KP. MEKAR JAYA", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Dwi Laksana Lailan Eka Susanti", "pml": "Asa Alfian Nahandi"}, {"nks": "50193", "sumber": "50193 _Susenas 2026.log", "nama": "ARDINI LISNA CAHYANI", "ruta": "54", "sls": "RT 01/RW 01", "kk": "160", "bangunan": "24", "alamat": "JL NURI GG MERPATI NO 32A", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Dwi Laksana Lailan Eka Susanti", "pml": "Asa Alfian Nahandi"}, {"nks": "50193", "sumber": "50193 _Susenas 2026.log", "nama": "MOHD. SABRAN", "ruta": "55", "sls": "RT 01/RW 01", "kk": "161", "bangunan": "102", "alamat": "JL NURI GG MERPATI (DPN UNTUNG)", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Dwi Laksana Lailan Eka Susanti", "pml": "Asa Alfian Nahandi"}, {"nks": "50200", "sumber": "50200 _Susenas 2026.log", "nama": "ASPANI", "ruta": "2", "sls": "RT 003 RW 001", "kk": "2", "bangunan": "23", "alamat": "JL.R.H.FISABILILLAH GG.ABABIL KAMPUNG MEKAR JAYA", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Yuliati", "pml": "Asa Alfian Nahandi"}, {"nks": "50200", "sumber": "50200 _Susenas 2026.log", "nama": "EDI DARWANTO", "ruta": "8", "sls": "RT 003 RW 001", "kk": "12", "bangunan": "51", "alamat": "JL. SRI ANDANA KP. MEKAR JAYA", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Yuliati", "pml": "Asa Alfian Nahandi"}, {"nks": "50200", "sumber": "50200 _Susenas 2026.log", "nama": "MASRIYAH", "ruta": "9", "sls": "RT 003 RW 001", "kk": "13", "bangunan": "53", "alamat": "KP.MEKAR JAYA", "pendidikan_code": "2", "pendidikan": "SMP", "ppl": "Yuliati", "pml": "Asa Alfian Nahandi"}, {"nks": "50200", "sumber": "50200 _Susenas 2026.log", "nama": "EMIZAL", "ruta": "10", "sls": "RT 003 RW 001", "kk": "14", "bangunan": "54", "alamat": "TANJUNG UNGGAT", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Yuliati", "pml": "Asa Alfian Nahandi"}, {"nks": "50200", "sumber": "50200 _Susenas 2026.log", "nama": "ERIZON", "ruta": "11", "sls": "RT 003 RW 001", "kk": "15", "bangunan": "55", "alamat": "KP.MEKAR JAYA", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Yuliati", "pml": "Asa Alfian Nahandi"}, {"nks": "50200", "sumber": "50200 _Susenas 2026.log", "nama": "MARZULKAINI", "ruta": "14", "sls": "RT 003 RW 001", "kk": "18", "bangunan": "98", "alamat": "KP.MEKAR JAYA", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Yuliati", "pml": "Asa Alfian Nahandi"}, {"nks": "50200", "sumber": "50200 _Susenas 2026.log", "nama": "ROSITA HAMED", "ruta": "16", "sls": "RT 003 RW 001", "kk": "22", "bangunan": "137", "alamat": "KP. MEKAR JAYA", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Yuliati", "pml": "Asa Alfian Nahandi"}, {"nks": "50200", "sumber": "50200 _Susenas 2026.log", "nama": "SITI MARLIYAH", "ruta": "17", "sls": "RT 003 RW 001", "kk": "21", "bangunan": "141", "alamat": "JL SRI ANDANA GG FATONAH", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Yuliati", "pml": "Asa Alfian Nahandi"}, {"nks": "50200", "sumber": "50200 _Susenas 2026.log", "nama": "DEDI PURNOMO", "ruta": "20", "sls": "RT.003 RW.001", "kk": "25", "bangunan": "134", "alamat": "RT.003 RW.001", "pendidikan_code": "2", "pendidikan": "SMP", "ppl": "Yuliati", "pml": "Asa Alfian Nahandi"}, {"nks": "50200", "sumber": "50200 _Susenas 2026.log", "nama": "PURWANTO", "ruta": "23", "sls": "RT.003 RW.001", "kk": "28", "bangunan": "138", "alamat": "GG. AMANAH", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Yuliati", "pml": "Asa Alfian Nahandi"}, {"nks": "50280", "sumber": "50280 _Susenas 2026.log", "nama": "RIZAL", "ruta": "5", "sls": "RT 003 RW 011", "kk": "8", "bangunan": "89", "alamat": "KP WONOSARI", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Diana", "pml": "Gabriel"}, {"nks": "50280", "sumber": "50280 _Susenas 2026.log", "nama": "JOHAN", "ruta": "8", "sls": "RT 003 RW 011", "kk": "15", "bangunan": "95", "alamat": "JL.LEMBAH MERPATI KP.WONOSARI", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Diana", "pml": "Gabriel"}, {"nks": "50280", "sumber": "50280 _Susenas 2026.log", "nama": "SUGENG DWI KARYATMO", "ruta": "19", "sls": "RT 003 RW 011", "kk": "36", "bangunan": "116", "alamat": "KP. WONOSARI", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Diana", "pml": "Gabriel"}, {"nks": "50280", "sumber": "50280 _Susenas 2026.log", "nama": "RASYIDIN", "ruta": "29", "sls": "RT 003 RW 011", "kk": "52", "bangunan": "283", "alamat": "KP.WONOSARI", "pendidikan_code": "2", "pendidikan": "SMP", "ppl": "Diana", "pml": "Gabriel"}, {"nks": "50280", "sumber": "50280 _Susenas 2026.log", "nama": "HERU SETIAWAN", "ruta": "31", "sls": "RT 003 RW 011", "kk": "54", "bangunan": "286", "alamat": "KP.WONOSARI", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Diana", "pml": "Gabriel"}, {"nks": "50280", "sumber": "50280 _Susenas 2026.log", "nama": "SUMIRA", "ruta": "39", "sls": "RT 003 RW 011", "kk": "68", "bangunan": "310", "alamat": "PERUM MULIA PURI INDAH", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Diana", "pml": "Gabriel"}, {"nks": "50280", "sumber": "50280 _Susenas 2026.log", "nama": "DEDI OKTARIANTO", "ruta": "44", "sls": "RT 003 RW 011", "kk": "77", "bangunan": "314", "alamat": "JL LEMBAH MERPATI", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Diana", "pml": "Gabriel"}, {"nks": "50280", "sumber": "50280 _Susenas 2026.log", "nama": "ISKANDAR SYAH", "ruta": "55", "sls": "RT 003 RW 011", "kk": "90", "bangunan": "325", "alamat": "pERUM MULIA PURI INDAH BLOK F 2", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Diana", "pml": "Gabriel"}, {"nks": "50280", "sumber": "50280 _Susenas 2026.log", "nama": "YAUMAL EFENDI", "ruta": "57", "sls": "RT 003 RW 011", "kk": "93", "bangunan": "328", "alamat": "pERUM MULIA PURI INDAH F5", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Diana", "pml": "Gabriel"}, {"nks": "50280", "sumber": "50280 _Susenas 2026.log", "nama": "ARMAILIS", "ruta": "64", "sls": "RT 003 RW 011", "kk": "101", "bangunan": "335", "alamat": "JL BANDARA ASRI", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Diana", "pml": "Gabriel"}, {"nks": "50328", "sumber": "50328 _Susenas 2026.log", "nama": "SYAIFUL BAHRI", "ruta": "11", "sls": "RT 004 RW 003", "kk": "16", "bangunan": "15", "alamat": "GG HANG JEBAT 1", "pendidikan_code": "2", "pendidikan": "SMP", "ppl": "Rr. Natasya Eka Pratiwi", "pml": "Christian Putra Ginting"}, {"nks": "50328", "sumber": "50328 _Susenas 2026.log", "nama": "MOH. YAHYA", "ruta": "20", "sls": "RT 004 RW 003", "kk": "34", "bangunan": "33", "alamat": "JL. RE. MARTADINATA GG. HANG JEBAT II/36", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Rr. Natasya Eka Pratiwi", "pml": "Christian Putra Ginting"}, {"nks": "50328", "sumber": "50328 _Susenas 2026.log", "nama": "GWEK LANG", "ruta": "37", "sls": "RT 004 RW 003", "kk": "60", "bangunan": "57", "alamat": "JL REMARTADINATA", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Rr. Natasya Eka Pratiwi", "pml": "Christian Putra Ginting"}, {"nks": "50328", "sumber": "50328 _Susenas 2026.log", "nama": "DESTIYONI", "ruta": "45", "sls": "RT 004 RW 003", "kk": "87", "bangunan": "111", "alamat": "JL RE MARTADINATA", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Rr. Natasya Eka Pratiwi", "pml": "Christian Putra Ginting"}, {"nks": "50328", "sumber": "50328 _Susenas 2026.log", "nama": "EDI HARIONO", "ruta": "69", "sls": "RT.004 RW.003", "kk": "193", "bangunan": "129", "alamat": "RT 004 RW 003", "pendidikan_code": "2", "pendidikan": "SMP", "ppl": "Rr. Natasya Eka Pratiwi", "pml": "Christian Putra Ginting"}, {"nks": "50328", "sumber": "50328 _Susenas 2026.log", "nama": "NOVA HUSNANDA", "ruta": "72", "sls": "RT.004 RW.003", "kk": "197", "bangunan": "131", "alamat": "JL MARTADINATA", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Rr. Natasya Eka Pratiwi", "pml": "Christian Putra Ginting"}, {"nks": "50328", "sumber": "50328 _Susenas 2026.log", "nama": "ELINA ERAWATI", "ruta": "83", "sls": "RT.004 RW.003", "kk": "210", "bangunan": "142", "alamat": "JL MAHARDIKA", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Rr. Natasya Eka Pratiwi", "pml": "Christian Putra Ginting"}, {"nks": "50328", "sumber": "50328 _Susenas 2026.log", "nama": "HARDI SUPONO", "ruta": "89", "sls": "RT 004 RW 003", "kk": "215", "bangunan": "160", "alamat": "JL MARTADINATA", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Rr. Natasya Eka Pratiwi", "pml": "Christian Putra Ginting"}, {"nks": "50328", "sumber": "50328 _Susenas 2026.log", "nama": "ALEX DZULKARNAIN", "ruta": "104", "sls": "RT 004 RW 003", "kk": "46", "bangunan": "44", "alamat": "JL. RE. MARTADINATA KM. 6 GG. HANG JEBAT 5", "pendidikan_code": "2", "pendidikan": "SMP", "ppl": "Rr. Natasya Eka Pratiwi", "pml": "Christian Putra Ginting"}, {"nks": "50328", "sumber": "50328 _Susenas 2026.log", "nama": "SUHARDI", "ruta": "120", "sls": "RT.004 RW.003", "kk": "207", "bangunan": "157", "alamat": "JL MARGA MULIA", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Rr. Natasya Eka Pratiwi", "pml": "Christian Putra Ginting"}, {"nks": "50421", "sumber": "50421 _Susenas 2026.log", "nama": "EDDY", "ruta": "13", "sls": "RT 004 RW 009", "kk": "18", "bangunan": "18", "alamat": "PERUM GRIYA SENGGARANG PERMAI V. 5", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Amelia Veronica", "pml": "Mewa Azmininovia"}, {"nks": "50421", "sumber": "50421 _Susenas 2026.log", "nama": "MARYONO", "ruta": "21", "sls": "RT 004 RW 009", "kk": "27", "bangunan": "28", "alamat": "PERUM GRIYA SENGGARANG PERMAI BLOK M 26", "pendidikan_code": "2", "pendidikan": "SMP", "ppl": "Amelia Veronica", "pml": "Mewa Azmininovia"}, {"nks": "50421", "sumber": "50421 _Susenas 2026.log", "nama": "JANUAR ADIWIJAYA", "ruta": "23", "sls": "RT 004 RW 009", "kk": "31", "bangunan": "33", "alamat": "PERUM GRIYA SENGGARANG PERMAI", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Amelia Veronica", "pml": "Mewa Azmininovia"}, {"nks": "50421", "sumber": "50421 _Susenas 2026.log", "nama": "NURYANTO", "ruta": "31", "sls": "RT 004 RW 009", "kk": "41", "bangunan": "45", "alamat": "PERUM. GRIYA SENGGARANG PERMAI BLOK S NO.8", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Amelia Veronica", "pml": "Mewa Azmininovia"}, {"nks": "50421", "sumber": "50421 _Susenas 2026.log", "nama": "HENDRI", "ruta": "47", "sls": "RT 004 RW 009", "kk": "60", "bangunan": "65", "alamat": "PERUM. SENGGARANG LESTARI PERMAI BLOK D NO.4", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Amelia Veronica", "pml": "Mewa Azmininovia"}, {"nks": "50421", "sumber": "50421 _Susenas 2026.log", "nama": "MUHAMAD HARIS", "ruta": "72", "sls": "RT 004 RW 009", "kk": "93", "bangunan": "110", "alamat": "PERUM GRIYA SENGGARANG PERMAI BLOK M. 31", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Amelia Veronica", "pml": "Mewa Azmininovia"}, {"nks": "50421", "sumber": "50421 _Susenas 2026.log", "nama": "SYAFRIDA", "ruta": "87", "sls": "RT 004 RW 009", "kk": "125", "bangunan": "142", "alamat": "PERUMAHAN GRIYA SENGGARANG PERMAI BLOK R NO. 12", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Amelia Veronica", "pml": "Mewa Azmininovia"}, {"nks": "50421", "sumber": "50421 _Susenas 2026.log", "nama": "FEBRIANTONI", "ruta": "92", "sls": "RT 004 RW 009", "kk": "138", "bangunan": "155", "alamat": "PERUM GRIYA SENGGARANG PERMAI BLOK B 12 PSL", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Amelia Veronica", "pml": "Mewa Azmininovia"}, {"nks": "50421", "sumber": "50421 _Susenas 2026.log", "nama": "ANDI", "ruta": "100", "sls": "RT 004/ RW 009", "kk": "149", "bangunan": "166", "alamat": "PERUM GRIYA SENGGARANG PERMAI BLOK U NO 19", "pendidikan_code": "2", "pendidikan": "SMP", "ppl": "Amelia Veronica", "pml": "Mewa Azmininovia"}, {"nks": "50421", "sumber": "50421 _Susenas 2026.log", "nama": "M. SYAHGANI", "ruta": "104", "sls": "RT 004/ RW 009", "kk": "153", "bangunan": "170", "alamat": "PERUM GSP BLOK T NO 14", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Amelia Veronica", "pml": "Mewa Azmininovia"}, {"nks": "50432", "sumber": "50432 _Susenas 2026.log", "nama": "KATENO", "ruta": "3", "sls": "RT 001 RW 002", "kk": "53", "bangunan": "55", "alamat": "KP. SIDOMUKTI", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Mistini", "pml": "Fitri Yadi"}, {"nks": "50432", "sumber": "50432 _Susenas 2026.log", "nama": "ZULPIZAL", "ruta": "5", "sls": "RT 001 RW 002", "kk": "55", "bangunan": "58", "alamat": "KP. SIDOMUKTI", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Mistini", "pml": "Fitri Yadi"}, {"nks": "50432", "sumber": "50432 _Susenas 2026.log", "nama": "SURYADI", "ruta": "9", "sls": "RT 001 RW 002", "kk": "178", "bangunan": "180", "alamat": "KP. SIDOMUKTI", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Mistini", "pml": "Fitri Yadi"}, {"nks": "50432", "sumber": "50432 _Susenas 2026.log", "nama": "SARIP HIDAYATULLAH", "ruta": "10", "sls": "RT 001 RW 002", "kk": "179", "bangunan": "181", "alamat": "KP. SIDOMUKTI", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Mistini", "pml": "Fitri Yadi"}, {"nks": "50432", "sumber": "50432 _Susenas 2026.log", "nama": "FAISAL", "ruta": "15", "sls": "RT 001 RW 002", "kk": "202", "bangunan": "203", "alamat": "JL GANET GG AKASIA NO 5", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Mistini", "pml": "Fitri Yadi"}, {"nks": "50432", "sumber": "50432 _Susenas 2026.log", "nama": "JAMARIS JAMBAK", "ruta": "17", "sls": "RT 001 RW 002", "kk": "204", "bangunan": "205", "alamat": "JL GANET", "pendidikan_code": "1", "pendidikan": "< SMP", "ppl": "Mistini", "pml": "Fitri Yadi"}, {"nks": "50432", "sumber": "50432 _Susenas 2026.log", "nama": "MIS AWI", "ruta": "18", "sls": "RT 001 RW 002", "kk": "205", "bangunan": "206", "alamat": "JL GANET", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Mistini", "pml": "Fitri Yadi"}, {"nks": "50432", "sumber": "50432 _Susenas 2026.log", "nama": "BUDI PURWANTO", "ruta": "20", "sls": "RT 001 RW 002", "kk": "207", "bangunan": "208", "alamat": "JL GANET", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Mistini", "pml": "Fitri Yadi"}, {"nks": "50432", "sumber": "50432 _Susenas 2026.log", "nama": "JUM ARI", "ruta": "22", "sls": "RT 001 RW 002", "kk": "209", "bangunan": "210", "alamat": "JL GANET", "pendidikan_code": "3", "pendidikan": "SMA", "ppl": "Mistini", "pml": "Fitri Yadi"}, {"nks": "50432", "sumber": "50432 _Susenas 2026.log", "nama": "MARIATI", "ruta": "23", "sls": "RT 001 RW 002", "kk": "210", "bangunan": "211", "alamat": "JL GANET", "pendidikan_code": "4", "pendidikan": "> SMA", "ppl": "Mistini", "pml": "Fitri Yadi"}];
+    let currentFilteredData = [...rawData];
+    let currentPage = 1;
+    const itemsPerPage = 10;
+
+    const tableBody = document.getElementById('tableBody');
+    const searchInput = document.getElementById('searchInput');
+    const nksFilter = document.getElementById('nksFilter');
+    const pplFilter = document.getElementById('pplFilter');
+    const pmlFilter = document.getElementById('pmlFilter');
+    const eduFilter = document.getElementById('eduFilter');
+    const totalCountEl = document.getElementById('totalCount');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageInfo = document.getElementById('pageInfo');
+
+    function getInitials(name) {
+        return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    }
+
+    function renderTable() {
+        tableBody.innerHTML = '';
+        
+        if (currentFilteredData.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 3rem;">No data found</td></tr>';
+            totalCountEl.textContent = '0';
+            pageInfo.textContent = 'Page 0 of 0';
+            prevBtn.disabled = true;
+            nextBtn.disabled = true;
+            return;
+        }
+        
+        totalCountEl.textContent = currentFilteredData.length;
+
+        // Pagination
+        const totalPages = Math.ceil(currentFilteredData.length / itemsPerPage);
+        if (currentPage > totalPages) currentPage = 1;
+        
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const pageData = currentFilteredData.slice(startIndex, endIndex);
+        
+        pageData.forEach(item => {
+            const row = document.createElement('tr');
+            
+            // Generate styles
+            const initials = getInitials(item.nama);
+            
+            let badgeClass = 'badge-purple';
+            if (item.pendidikan === '< SMP') badgeClass = 'badge-orange';
+            else if (item.pendidikan === 'SMP') badgeClass = 'badge-blue';
+            else if (item.pendidikan === 'SMA') badgeClass = 'badge-green';
+            
+            row.innerHTML = `
+                <td>
+                    <div class="name-cell">
+                        <div class="avatar">${initials}</div>
+                        <div class="user-info">
+                            <div class="user-name">${item.nama}</div>
+                            <div class="user-sub">NUS: ${item.ruta} • KK: ${item.kk}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div style="font-weight: 500;">${item.nks}</div>
+                    <div style="color: #667085; font-size: 0.75rem;">${item.sls}</div>
+                </td>
+                <td>
+                   ${item.alamat}
+                </td>
+                <td>
+                    <div style="font-size: 0.8rem;">
+                        <div style="margin-bottom: 2px;"><strong>PPL:</strong> ${item.ppl}</div>
+                        <div><strong>PML:</strong> ${item.pml}</div>
+                    </div>
+                </td>
+                <td>
+                    <span class="badge ${badgeClass}">${item.pendidikan}</span>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        // Update Controls
+        pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+        prevBtn.disabled = currentPage === 1;
+        nextBtn.disabled = currentPage === totalPages;
+    }
+
+    function changePage(delta) {
+        currentPage += delta;
+        renderTable();
+    }
+
+    function filterData() {
+        const term = searchInput.value.toLowerCase();
+        const nks = nksFilter.value;
+        const ppl = pplFilter.value;
+        const pml = pmlFilter.value;
+        const edu = eduFilter.value;
+        
+        currentFilteredData = rawData.filter(item => {
+            const matchesSearch = 
+                item.nama.toLowerCase().includes(term) || 
+                item.alamat.toLowerCase().includes(term);
+                
+            const matchesNks = nks === '' || item.nks === nks;
+            const matchesPpl = ppl === '' || item.ppl === ppl;
+            const matchesPml = pml === '' || item.pml === pml;
+            const matchesEdu = edu === '' || item.pendidikan_code === edu;
+            
+            return matchesSearch && matchesNks && matchesPpl && matchesPml && matchesEdu;
+        });
+        
+        currentPage = 1;
+        renderTable();
+    }
+
+    // Init
+    filterData();
+    
+    // Listeners
+    searchInput.addEventListener('input', filterData);
+    nksFilter.addEventListener('change', filterData);
+    pplFilter.addEventListener('change', filterData);
+    pmlFilter.addEventListener('change', filterData);
+    eduFilter.addEventListener('change', filterData);
+</script>
+
+</body>
+</html>
