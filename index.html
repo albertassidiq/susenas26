@@ -431,32 +431,86 @@
         renderTable();
     }
 
-    function filterData() {
+    // --- Dynamic Dropdown Logic ---
+    function updateSelectOptions(selectEl, options, currentValue, defaultLabel) {
+        // Keep "All" option
+        selectEl.innerHTML = `<option value="">${defaultLabel}</option>`;
+        
+        options.forEach(opt => {
+            const option = document.createElement('option');
+            option.value = opt;
+            option.textContent = opt;
+            selectEl.appendChild(option);
+        });
+        
+        // Restore selection if it still exists in the new options
+        if (options.includes(currentValue)) {
+            selectEl.value = currentValue;
+        } else {
+            selectEl.value = "";
+        }
+    }
+
+    function getFilteredData(msg) {
+        // Returns data filtered by ALL inputs EXCEPT the one specified in 'msg' (excludeKey)
         const term = searchInput.value.toLowerCase();
         const nks = nksFilter.value;
         const ppl = pplFilter.value;
         const pml = pmlFilter.value;
         const edu = eduFilter.value;
-        
-        currentFilteredData = rawData.filter(item => {
+
+        return rawData.filter(item => {
             const matchesSearch = 
                 item.nama.toLowerCase().includes(term) || 
                 item.alamat.toLowerCase().includes(term);
                 
-            const matchesNks = nks === '' || item.nks === nks;
-            const matchesPpl = ppl === '' || item.ppl === ppl;
-            const matchesPml = pml === '' || item.pml === pml;
-            const matchesEdu = edu === '' || item.pendidikan_code === edu;
+            const matchesNks = msg === 'nks' || nks === '' || item.nks === nks;
+            const matchesPpl = msg === 'ppl' || ppl === '' || item.ppl === ppl;
+            const matchesPml = msg === 'pml' || pml === '' || item.pml === pml;
+            const matchesEdu = msg === 'edu' || edu === '' || item.pendidikan_code === edu;
             
             return matchesSearch && matchesNks && matchesPpl && matchesPml && matchesEdu;
         });
+    }
+
+    function updateDropdowns() {
+        // NKS Options (depend on PPL, PML, Edu, Search)
+        const nksData = getFilteredData('nks');
+        const uniqueNks = [...new Set(nksData.map(d => d.nks))].sort();
+        updateSelectOptions(nksFilter, uniqueNks, nksFilter.value, "All NKS");
+
+        // PPL Options (depend on NKS, PML, Edu, Search)
+        const pplData = getFilteredData('ppl');
+        const uniquePpl = [...new Set(pplData.map(d => d.ppl))].sort();
+        updateSelectOptions(pplFilter, uniquePpl, pplFilter.value, "All PPL");
+
+        // PML Options (depend on NKS, PPL, Edu, Search)
+        const pmlData = getFilteredData('pml');
+        const uniquePml = [...new Set(pmlData.map(d => d.pml))].sort();
+        updateSelectOptions(pmlFilter, uniquePml, pmlFilter.value, "All PML");
+    }
+
+    function filterData(event) {
+        // If event comes from a dropdown, strictly we might want to update OTHERS.
+        // But simplifying: update all dropdowns based on current state (excluding themselves).
         
+        // 1. First, calculate the data for the Table (Apply ALL filters)
+        currentFilteredData = getFilteredData('none'); 
+        
+        // 2. Update Dropdown Options dynamically
+        updateDropdowns();
+
+        // 3. Render
         currentPage = 1;
         renderTable();
     }
 
     // Init
-    filterData();
+    // Populate initial dropdowns with all values first? 
+    // Actually getFilteredData('nks') with all empty will return all NKS.
+    updateDropdowns(); 
+    currentFilteredData = rawData; // Initial full load
+    renderTable();
     
     // Listeners
     searchInput.addEventListener('input', filterData);
